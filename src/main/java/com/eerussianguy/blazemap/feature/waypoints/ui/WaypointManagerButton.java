@@ -41,20 +41,12 @@ public class WaypointManagerButton extends ImageButton {
 
         public Edit(Waypoint waypoint) {
             super(waypoint, EDIT, "blazemap.gui.button.edit_waypoint",
-                button -> { return openWaypointEditor(waypoint); });
+                button -> { return new WaypointEditorFragment(waypoint).push(); });
         }
 
         public Edit(WaypointGroup group) {
             super(group, EDIT, "blazemap.gui.button.edit_group",
-                button -> { return openGroupEditor(group); });
-        }
-
-        private static boolean openWaypointEditor(Waypoint waypoint) {
-            return new WaypointEditorFragment(waypoint).push();
-        }
-
-        private static boolean openGroupEditor(WaypointGroup waypointGroup) {
-            return new WaypointGroupEditorFragment(waypointGroup).push();
+                button -> { return new WaypointGroupEditorFragment(group).push(); });
         }
     }
 
@@ -125,19 +117,14 @@ public class WaypointManagerButton extends ImageButton {
                 }
             );
 
+            addPostClickFunc(button -> {
+                // Update button state to match new LocalState
+                setBgFromState();
+                setTooltipFromState();
+            });
+
             setBgFromState();
             setTooltipFromState();
-        }
-
-        @Override
-        public boolean onClick(int button) {
-            boolean result = super.onClick(button);
-
-            // Update button state to match new LocalState
-            setBgFromState();
-            setTooltipFromState();
-
-            return result;
         }
 
         private void setBgFromState() {
@@ -156,6 +143,20 @@ public class WaypointManagerButton extends ImageButton {
             };
         }
 
+        private void setTooltipFromState() {
+            LocalState state = this.waypoint.getState();
+
+            switch (state.getMapVisibility()) {
+                case TRUE -> replaceTooltip(Helpers.translate("blazemap.gui.button.map_visibility_show"));
+                case FALSE -> replaceTooltip(Helpers.translate("blazemap.gui.button.map_visibility_hide"));
+                case DEFAULT -> replaceTooltip(Helpers.translate("blazemap.gui.button.map_visibility_default"));
+            }
+        }
+
+        // Overrides the getBackground function on ImageButton, which runs every frame.
+        // Only in the case of the default visibility, which is the only instance in which the
+        // background can change without the button being clicked (parent's state has changed),
+        // should the background image be checked for update every frame.
         @Override
         protected ResourceLocation getBackground() {
             LocalState state = this.waypoint.getState();
@@ -171,17 +172,6 @@ public class WaypointManagerButton extends ImageButton {
 
             return this.background;
         }
-
-        private void setTooltipFromState() {
-            LocalState state = this.waypoint.getState();
-
-            switch (state.getMapVisibility()) {
-                case TRUE -> replaceTooltip(Helpers.translate("blazemap.gui.button.map_visibility_show"));
-                case FALSE -> replaceTooltip(Helpers.translate("blazemap.gui.button.map_visibility_hide"));
-                case DEFAULT -> replaceTooltip(Helpers.translate("blazemap.gui.button.map_visibility_default"));
-            }
-        }
-
     }
 
     public static class WorldVisibility extends WaypointManagerButton {
@@ -239,6 +229,20 @@ public class WaypointManagerButton extends ImageButton {
             };
         }
 
+        private void setTooltipFromState() {
+            LocalState state = this.waypoint.getState();
+
+            switch (state.getInWorldVisibility()) {
+                case TRUE -> replaceTooltip(Helpers.translate("blazemap.gui.button.world_visibility_show"));
+                case FALSE -> replaceTooltip(Helpers.translate("blazemap.gui.button.world_visibility_hide"));
+                case DEFAULT -> replaceTooltip(Helpers.translate("blazemap.gui.button.world_visibility_default"));
+            }
+        }
+
+        // Overrides the getBackground function on ImageButton, which runs every frame.
+        // Only in the case of the default visibility, which is the only instance in which the
+        // background can change without the button being clicked (parent's state has changed),
+        // should the background image be checked for update every frame.
         @Override
         protected ResourceLocation getBackground() {
             LocalState state = this.waypoint.getState();
@@ -254,16 +258,5 @@ public class WaypointManagerButton extends ImageButton {
 
             return this.background;
         }
-
-        private void setTooltipFromState() {
-            LocalState state = this.waypoint.getState();
-
-            switch (state.getInWorldVisibility()) {
-                case TRUE -> replaceTooltip(Helpers.translate("blazemap.gui.button.world_visibility_show"));
-                case FALSE -> replaceTooltip(Helpers.translate("blazemap.gui.button.world_visibility_hide"));
-                case DEFAULT -> replaceTooltip(Helpers.translate("blazemap.gui.button.world_visibility_default"));
-            }
-        }
-
     }
 }

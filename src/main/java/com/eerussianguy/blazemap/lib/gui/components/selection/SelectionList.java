@@ -6,7 +6,6 @@ import java.util.Set;
 import com.eerussianguy.blazemap.lib.Colors;
 import com.eerussianguy.blazemap.lib.gui.core.BaseComponent;
 import com.eerussianguy.blazemap.lib.gui.core.BaseScrollable;
-import com.eerussianguy.blazemap.lib.gui.core.GuiConst;
 import com.eerussianguy.blazemap.lib.gui.trait.FocusableComponent;
 import com.mojang.blaze3d.vertex.PoseStack;
 

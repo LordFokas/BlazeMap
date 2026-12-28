@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * A ontainer that can grow depending on the size of its contents
+ * A container that can grow depending on the size of its contents
  */
 public class DynamicContainer extends BaseContainer<DynamicContainer> {
     // TODO: Fix overriding/typing/etc
@@ -307,6 +307,7 @@ public class DynamicContainer extends BaseContainer<DynamicContainer> {
             return this;
         }
 
+        protected boolean isRelative() { return this.isRelative; }
         
         /**
          * When the parent container's width grows upon adding a new, bigger absolute-width row,
@@ -373,8 +374,6 @@ public class DynamicContainer extends BaseContainer<DynamicContainer> {
             this.baseWidth = nextComponentStart - justifyMargin;
             return this;
         }
-
-        protected boolean isRelative() { return this.isRelative; }
 
         @Override
         public int getWidth() { 

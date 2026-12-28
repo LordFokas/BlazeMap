@@ -4,7 +4,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
- * For use as the title pf a FragmentContainer widget. Correctly offsets Y height
+ * For use as the title of a FragmentContainer widget. Correctly offsets Y height
  */
 public class TitleLabel extends Label {
     private boolean needsBottomPadding = true;
@@ -26,7 +26,7 @@ public class TitleLabel extends Label {
 
     /**
      * If the element below this one is a `SectionLabel`, don't add in the extra padding.
-     * The extra padding is alreadu included on the `SectionLabel`.
+     * The extra padding is already included on the `SectionLabel`.
      */
     public TitleLabel preceedsSectionLabel(boolean doesPreceed) {
         this.needsBottomPadding = !doesPreceed;

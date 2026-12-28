@@ -154,7 +154,6 @@ public class WaypointEditorFragment extends BaseFragment {
         // VISIBILITY ===========================================================================================
         container.addRow(new SectionLabel("Visibility")).fill();
 
-
         // Default button text upon dialog opening
         TranslatableComponent mapVisText = Helpers.translate("blazemap.gui.button.map_visibility_fmt", waypoint.getState().getMapVisibility());
         TranslatableComponent worldVisText = Helpers.translate("blazemap.gui.button.world_visibility_fmt", waypoint.getState().getInWorldVisibility());

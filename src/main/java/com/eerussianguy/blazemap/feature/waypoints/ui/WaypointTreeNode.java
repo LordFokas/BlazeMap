@@ -1,9 +1,7 @@
 package com.eerussianguy.blazemap.feature.waypoints.ui;
 
 import net.minecraft.client.gui.Font;
-import net.minecraft.resources.ResourceLocation;
 
-import com.eerussianguy.blazemap.BlazeMap;
 import com.eerussianguy.blazemap.feature.waypoints.service.LocalState;
 import com.eerussianguy.blazemap.feature.waypoints.service.Waypoint;
 import com.eerussianguy.blazemap.feature.waypoints.service.WaypointConfig;
@@ -23,40 +21,27 @@ import com.eerussianguy.blazemap.lib.gui.trait.BorderedComponent;
 import com.eerussianguy.blazemap.lib.gui.trait.ComponentSounds;
 
 public abstract class WaypointTreeNode extends BaseContainer<WaypointTreeNode> implements Tree.TreeItem, BorderedComponent, ComponentSounds {
-    protected static final ResourceLocation ADD = BlazeMap.resource("textures/gui/add.png");
-    protected static final ResourceLocation REMOVE = BlazeMap.resource("textures/gui/remove.png");
-    protected static final ResourceLocation EDIT = BlazeMap.resource("textures/gui/edit.png");
-
-    // TODO
-    private BaseComponent<?> leftIcon;
-
-    protected final Label label;
     protected final WaypointConfig waypoint;
-    protected final LocalState state;
 
     protected final Runnable onDelete;
-    protected final String editTooltip;
-
-    protected final LineContainer buttonHolder;
-
-    protected WaypointManagerButton tmpEditButton;
-
     protected Runnable updater = () -> {};
     private boolean wasDeleted = false;
+
+    // TODO: BME-237
+    private BaseComponent<?> leftIcon;
+    protected final Label label;
+    protected final LineContainer buttonHolder;
 
     protected WaypointTreeNode(BaseComponent<?> parent, WaypointConfig waypoint, Runnable delete, String editTooltip) {
         super.withParent(parent);
 
         this.waypoint = waypoint;
+        this.onDelete = delete;
 
         this.height = GuiConst.DEFAULT_FIELD_HEIGHT;
-        // TODO: Fix setPosition (see leftIcon)
+
+        // TODO: Fix setPosition (see leftIcon above)
         this.label = new Label(waypoint.getName()).setPosition(16, getHeight() / 2 - GuiConst.FONT_HEIGHT / 2);
-        this.state = waypoint.getState();
-
-        this.onDelete = delete;
-        this.editTooltip = editTooltip;
-
         this.buttonHolder = new LineContainer(ContainerAxis.HORIZONTAL, ContainerDirection.NEGATIVE, 3, GuiConst.DEFAULT_PADDING);
 
         this.add(this.label);
@@ -115,7 +100,7 @@ public abstract class WaypointTreeNode extends BaseContainer<WaypointTreeNode> i
     }
 
     public int getColor() {
-        return state.isMapVisible() ? Colors.WHITE : Colors.DISABLED;
+        return waypoint.getState().isMapVisible() ? Colors.WHITE : Colors.DISABLED;
     }
 
     public void delete() {
