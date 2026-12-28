@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
@@ -128,7 +129,7 @@ public class WaypointSerialization {
                                 input.readResourceLocation(),
                                 input.readInt(),
                                 input.readFloat(),
-                                new LocalState(group.getState(), input.readByte())
+                                new LocalState(group.getState()).deserializeVisibilityStateOld(input.readByte())
                             )
                             );
                         });

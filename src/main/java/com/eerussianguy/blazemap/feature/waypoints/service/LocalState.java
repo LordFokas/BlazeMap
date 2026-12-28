@@ -40,14 +40,14 @@ public class LocalState {
         return (byte)(labelVis << 6 | beamVis << 4 | worldVis << 2 | mapVis) ;
     }
 
-    public void deserializeVisibilityState(byte state) {
+    public LocalState deserializeVisibilityState(byte state) {
         // Unpack byte
         this.mapVisibility = InheritedBoolean.values()[state & 0x03];
         this.inWorldVisibility = InheritedBoolean.values()[(state & 0x0C) >> 2];
         this.beamVisibility = InheritedBoolean.values()[(state & 0x30) >> 4];
         this.labelVisibility = InheritedBoolean.values()[(state & 0xC0) >> 6];
 
-        return;
+        return this;
     }
 
     /**
@@ -62,9 +62,9 @@ public class LocalState {
      * The old method for WaypointSerialization.V0
      */
     @Deprecated
-    public void deserializeVisibilityStateOld(byte state) {
+    public LocalState deserializeVisibilityStateOld(byte state) {
         this.mapVisibility = InheritedBoolean.values()[state];
-        return;
+        return this;
     }
 
 
