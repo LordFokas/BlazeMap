@@ -7,6 +7,7 @@ import net.minecraft.util.FormattedCharSequence;
 
 import com.eerussianguy.blazemap.lib.Colors;
 import com.eerussianguy.blazemap.lib.gui.core.BaseComponent;
+import com.eerussianguy.blazemap.lib.gui.core.GuiConst;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.datafixers.util.Either;
 
@@ -33,19 +34,27 @@ public class Label extends BaseComponent<Label> {
     }
 
     public int getTextHeight() {
-        return 10;
+        return GuiConst.FONT_HEIGHT;
+    }
+
+    public int getHeight() {
+        return getTextHeight();
     }
 
     @Override
     public void render(PoseStack stack, boolean hasMouse, int mouseX, int mouseY) {
         text.map(
-            fmt -> font.draw(stack, fmt, 0, 1, getColor()),
-            str -> font.draw(stack, str, 0, 1, getColor())
+            fmt -> font.draw(stack, fmt, 0, 0, getColor()),
+            str -> font.draw(stack, str, 0, 0, getColor())
         );
     }
 
     public int getColor() {
         return color;
+    }
+
+    public Font getFont() {
+        return this.font;
     }
 
     public Label setColor(int color) {
@@ -71,5 +80,10 @@ public class Label extends BaseComponent<Label> {
 
     protected Label setLabelWidth() {
         return setSize(getTextWidth(), getTextHeight());
+    }
+
+    @Override
+    public String toString() {
+        return this.text.toString();
     }
 }

@@ -28,4 +28,19 @@ public enum InheritedBoolean {
     public boolean isDirect() {
         return this != DEFAULT;
     }
+
+    // TODO: Make translate strings
+    @Override
+    public String toString() {
+        switch(this) {
+            case TRUE:
+                return "Show";
+            case FALSE:
+                return "Hide";
+            case DEFAULT:
+                return "Default";
+            default:
+                return null;
+        }
+    }
 }

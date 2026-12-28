@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.network.chat.Component;
 
 import com.eerussianguy.blazemap.api.BlazeMapReferences;
 import com.eerussianguy.blazemap.api.BlazeRegistry;
@@ -30,7 +31,7 @@ public class DefaultObjectRenderer implements ObjectRenderer<Marker<?>> {
         }
 
         // Get common marker properties
-        String name = marker.getName();
+        Component name = marker.getName();
         int width = marker.getWidth();
         int height = marker.getHeight();
         int color = marker.getColor();
@@ -41,9 +42,9 @@ public class DefaultObjectRenderer implements ObjectRenderer<Marker<?>> {
             Minecraft mc = Minecraft.getInstance();
 
             stack.pushPose();
-            stack.translate(-mc.font.width(name), (10 + (height / scale)), 0);
-            stack.scale(scale, scale, 0);
-            mc.font.drawInBatch(name, 0, 0, search.color(color), true, stack.last().pose(), buffers, false, 0, LightTexture.FULL_BRIGHT);
+                stack.translate(-mc.font.width(name), (10 + (height / scale)), 0);
+                stack.scale(scale, scale, 0);
+                mc.font.drawInBatch(name, 0, 0, search.color(color), true, stack.last().pose(), buffers, false, 0, LightTexture.FULL_BRIGHT);
             stack.popPose();
         }
 

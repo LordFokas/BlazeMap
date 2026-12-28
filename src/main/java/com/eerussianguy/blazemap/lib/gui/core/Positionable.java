@@ -4,10 +4,10 @@ public class Positionable<T extends Positionable<T>> {
     private ReferenceFrame referenceFrame = ReferenceFrame.GLOBAL;
     private ContainerAnchor anchor = ContainerAnchor.NONE;
     private BaseComponent<?> parent;
-    private int positionX, positionY;
-    private int width, height;
+    private int positionX, positionY = 0;
+    protected int width, height;
 
-    protected T withParent(BaseComponent<?> parent) {
+    public T withParent(BaseComponent<?> parent) {
         this.parent = parent;
         this.referenceFrame = ReferenceFrame.PARENT;
         return (T) this;
@@ -32,6 +32,14 @@ public class Positionable<T extends Positionable<T>> {
 
     public T setPosition(int x, int y) {
         this.positionX = x;
+        this.positionY = y;
+        return (T) this;
+    }
+    public T setPositionX(int x) {
+        this.positionX = x;
+        return (T) this;
+    }
+    public T setPositionY(int y) {
         this.positionY = y;
         return (T) this;
     }
@@ -90,6 +98,16 @@ public class Positionable<T extends Positionable<T>> {
 
     public int getHeight() {
         return height;
+    }
+
+    public Positionable<T> setWidth(int size) {
+        width = size;
+        return this;
+    }
+
+    public Positionable<T> setHeight(int size) {
+        height = size;
+        return this;
     }
 
     /**

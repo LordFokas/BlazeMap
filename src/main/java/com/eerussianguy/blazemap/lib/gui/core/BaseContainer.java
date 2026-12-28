@@ -11,7 +11,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public abstract class BaseContainer<T extends BaseContainer<T>> extends BaseComponent<T> implements UIEventListener {
-    private final List<BaseComponent<?>> renderables = new ArrayList<>();
+    protected final List<BaseComponent<?>> renderables = new ArrayList<>();
     private final List<GuiEventListener> listeners = new ArrayList<>();
     private GuiEventListener focus, fallback;
 
@@ -64,9 +64,10 @@ public abstract class BaseContainer<T extends BaseContainer<T>> extends BaseComp
         getComponentAt(mouseX, mouseY, ReferenceFrame.PARENT).ifPresent(child -> {
             int childX = child.getPositionX();
             int childY = child.getPositionY();
+
             stack.pushPose();
-            stack.translate(childX, childY, 0.1);
-            child.renderTooltipAsChild(stack, mouseX - childX, mouseY - childY, service);
+                stack.translate(childX, childY, 0.1);
+                child.renderTooltipAsChild(stack, mouseX - childX, mouseY - childY, service);
             stack.popPose();
         });
     }
@@ -75,11 +76,12 @@ public abstract class BaseContainer<T extends BaseContainer<T>> extends BaseComp
     public void render(PoseStack stack, boolean hasMouse, int mouseX, int mouseY) {
         renderBackground(stack, hasMouse, mouseX, mouseY);
         for(var child : renderables) {
-            stack.pushPose();
             int childX = child.getPositionX(), childY = child.getPositionY();
             int childMouseX = mouseX - childX, childMouseY = mouseY - childY;
-            stack.translate(childX, childY, 0.1);
-            child.renderAsChild(stack, hasMouse && child.mouseIntercepts(childMouseX, childMouseY), childMouseX, childMouseY);
+
+            stack.pushPose();
+                stack.translate(childX, childY, 0.1);
+                child.renderAsChild(stack, hasMouse && child.mouseIntercepts(childMouseX, childMouseY), childMouseX, childMouseY);
             stack.popPose();
         }
     }
@@ -135,13 +137,13 @@ public abstract class BaseContainer<T extends BaseContainer<T>> extends BaseComp
     }
 
     protected double offsetX(double x, GuiEventListener child) {
-        int selfX = getReferenceFrame() == ReferenceFrame.GLOBAL ? getPositionX() : 0;
+        int selfX = isGlobal() ? getPositionX() : 0;
         int childX = ((BaseComponent<?>)child).getPositionX();
         return x - (selfX + childX);
     }
 
     protected double offsetY(double y, GuiEventListener child) {
-        int selfY = getReferenceFrame() == ReferenceFrame.GLOBAL ? getPositionY() : 0;
+        int selfY = isGlobal() ? getPositionY() : 0;
         int childY = ((BaseComponent<?>)child).getPositionY();
         return y - (selfY + childY);
     }
@@ -153,7 +155,7 @@ public abstract class BaseContainer<T extends BaseContainer<T>> extends BaseComp
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if(getReferenceFrame() == ReferenceFrame.GLOBAL) {
+        if(isGlobal()) {
             var clicked = getLeafListenerAt(mouseX, mouseY).orElse(null);
             if(clicked != focus) {
                 boolean changed = false;
@@ -188,7 +190,7 @@ public abstract class BaseContainer<T extends BaseContainer<T>> extends BaseComp
     @Override
     public boolean keyPressed(int key, int scancode, int modifiers) {
         var consumer = getInputConsumer();
-        if(getReferenceFrame() == ReferenceFrame.GLOBAL && consumer != null) {
+        if(isGlobal() && consumer != null) {
             return consumer.keyPressed(key, 0, 0);
         }
         return false;
@@ -197,7 +199,7 @@ public abstract class BaseContainer<T extends BaseContainer<T>> extends BaseComp
     @Override
     public boolean keyReleased(int key, int scancode, int modifiers) {
         var consumer = getInputConsumer();
-        if(getReferenceFrame() == ReferenceFrame.GLOBAL && consumer != null) {
+        if(isGlobal() && consumer != null) {
             return consumer.keyReleased(key, 0, 0);
         }
         return false;
@@ -206,7 +208,7 @@ public abstract class BaseContainer<T extends BaseContainer<T>> extends BaseComp
     @Override
     public boolean charTyped(char ch, int modifier) {
         var consumer = getInputConsumer();
-        if(getReferenceFrame() == ReferenceFrame.GLOBAL && consumer != null) {
+        if(isGlobal() && consumer != null) {
             return consumer.charTyped(ch, modifier);
         }
         return false;
